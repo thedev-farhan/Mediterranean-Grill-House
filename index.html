@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mediterranean Grill House · Brown Earth Tones</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F5EFE6;
+      color: #2c2c2c;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    body.loaded {
+      opacity: 1;
+    }
+
+    :root {
+      --dark-brown: #4B2E1E;
+      --light-brown: #C8A27A;
+      --soft-beige: #F5EFE6;
+      --white: #FFFFFF;
+      --gold: #B8893E;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(245, 239, 230, 0.9);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+      border-bottom: 3px solid var(--dark-brown);
+    }
+    .navbar.solid {
+      background: var(--white);
+      box-shadow: 0 8px 20px rgba(75, 46, 30, 0.1);
+      padding: 0.8rem 5%;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark-brown);
+      letter-spacing: -0.02em;
+      transition: transform 0.2s;
+    }
+    .logo:hover {
+      transform: scale(1.02);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--dark-brown);
+      position: relative;
+      padding-bottom: 5px;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
+      font-size: 1rem;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary {
+      background: var(--dark-brown);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: #3a2418;
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(75, 46, 30, 0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--dark-brown);
+      color: var(--dark-brown);
+    }
+    .btn-outline:hover {
+      background: var(--dark-brown);
+      color: var(--white);
+      transform: scale(1.05);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: white;
+      border: none;
+    }
+    .btn-gold:hover {
+      background: #a06f34;
+      transform: scale(1.05);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?q=80&w=1489&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px) brightness(0.9);
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(75, 46, 30, 0.6), rgba(200, 162, 122, 0.4));
+      z-index: -1;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content {
+      animation: fadeUp 1s ease forwards;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+    .hero-content .subhead {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: scaleIn 0.6s 0.4s ease forwards;
+    }
+    .hero-image {
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.3);
+      transform: perspective(800px) rotateY(2deg);
+      transition: transform 0.3s ease;
+      animation: slideInRight 1s ease forwards;
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-image:hover {
+      transform: perspective(800px) rotateY(0deg) scale(1.02);
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(50px) perspective(800px) rotateY(2deg); }
+      100% { opacity: 1; transform: translateX(0) perspective(800px) rotateY(2deg); }
+    }
+    @keyframes scaleIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* About */
+    .about {
+      background: var(--white);
+      border-top: 1px solid var(--light-brown);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img {
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -15px rgba(75, 46, 30, 0.3);
+    }
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s;
+    }
+    .about-img:hover img {
+      transform: scale(1.03);
+    }
+    .about-text h2 {
+      font-size: 2.8rem;
+      color: var(--dark-brown);
+      margin-bottom: 1.5rem;
+    }
+    .about-text p {
+      font-size: 1.2rem;
+      color: #4a3f38;
+      background: var(--soft-beige);
+      padding: 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    /* Menu */
+    .menu {
+      background: var(--light-brown);
+    }
+    .section-title {
+      font-size: 2.8rem;
+      text-align: center;
+      color: var(--dark-brown);
+      margin-bottom: 3.5rem;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+    .menu-card {
+      background: var(--white);
+      border-radius: 30px;
+      padding: 1.8rem 1.2rem 1.5rem;
+      box-shadow: 0 15px 30px -10px rgba(75, 46, 30, 0.2);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 40px -10px rgba(75, 46, 30, 0.3);
+    }
+    .card-img {
+      width: 100%;
+      height: 180px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .menu-card:hover .card-img img {
+      transform: scale(1.1);
+    }
+    .menu-card h3 {
+      font-size: 1.6rem;
+      color: var(--dark-brown);
+      margin-bottom: 0.5rem;
+    }
+    .menu-card p {
+      font-size: 1rem;
+      color: #5a4a3a;
+    }
+
+    /* Reviews */
+    .reviews {
+      background: var(--soft-beige);
+    }
+    .rating-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .rating-header h3 {
+      font-size: 2rem;
+      color: var(--dark-brown);
+    }
+    .stars {
+      font-size: 1.8rem;
+      color: var(--gold);
+      letter-spacing: 5px;
+    }
+    .review-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .review-card {
+      background: var(--white);
+      border: 1.5px solid var(--light-brown);
+      border-radius: 30px;
+      padding: 2rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px -8px rgba(75, 46, 30, 0.15);
+    }
+    .review-card i {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .review-card p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .reviewer {
+      font-weight: 600;
+      color: var(--dark-brown);
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--dark-brown);
+      color: var(--white);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .contact-info h2 {
+      font-size: 2.5rem;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .contact-info p {
+      margin: 1.2rem 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .contact-info i {
+      color: var(--gold);
+      width: 30px;
+      font-size: 1.5rem;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1.5rem;
+    }
+    .map {
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -5px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+    .map iframe {
+      width: 100%;
+      height: 250px;
+      border: 0;
+      display: block;
+    }
+    .map:hover {
+      transform: scale(1.02);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1.8rem;
+      background: #fff5eb;
+      color: var(--dark-brown);
+    }
+
+    @media (max-width: 900px) {
+      .hero .container, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-image {
+        order: -1;
+        max-width: 80%;
+        margin: 0 auto;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="logo">Mediterranean Grill House</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO with brown overlay -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Authentic Mediterranean Flavors</h1>
+        <p class="subhead">Fresh Kebabs · Shawarma · Hummus · Gyros</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#" class="btn btn-outline">Order Now</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://cdn.pixabay.com/photo/2017/03/23/19/57/vegetarian-2169366_960_720.png" alt="Mediterranean vegetarian plate">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT with your interior image -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-img" data-aos="slide-right">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format" alt="Restaurant interior">
+      </div>
+      <div class="about-text" data-aos="fade-up">
+        <h2>About Mediterranean Grill House</h2>
+        <p>📍 808 Travis St #65, Houston, TX — We bring traditional Mediterranean cuisine with modern quality standards. From chicken kebabs to creamy hummus, every plate is prepared fresh daily. A place to eat, drink and share!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-down">Signature Menu</h2>
+      <div class="card-grid">
+        <div class="menu-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&auto=format" alt="Chicken Kebab">
+          </div>
+          <h3>Chicken Kebab</h3>
+          <p>Rice · Potatoes · Pita · Hummus</p>
+        </div>
+        <div class="menu-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1599488615731-7e5c2823e7f6?w=400&auto=format" alt="Shawarma">
+          </div>
+          <h3>Chicken Shawarma</h3>
+          <p>Garlic sauce · pickles · wrapped</p>
+        </div>
+        <div class="menu-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="card-img">
+            <img src="https://cdn.pixabay.com/photo/2017/03/23/19/57/vegetarian-2169366_960_720.png" alt="Vegetarian Plate">
+          </div>
+          <h3>Vegetarian Plate</h3>
+          <p>Falafel · tabbouleh · baba ganoush</p>
+        </div>
+        <div class="menu-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&auto=format" alt="Gyros Salad">
+          </div>
+          <h3>Gyros Salad</h3>
+          <p>Lettuce · tomato · cucumber · tzatziki</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="rating-header" data-aos="zoom-in">
+        <h3>What Our Customers Say</h3>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          <span style="font-size:1.8rem; margin-left:10px; color:var(--dark-brown);">4.1</span>
+        </div>
+        <p style="font-size:1.2rem;">66 reviews on Google</p>
+      </div>
+      <div class="review-cards">
+        <div class="review-card" data-aos="slide-up">
+          <i class="fas fa-quote-right"></i>
+          <p>“Best shawarma in Houston! The meat is so tender and the garlic sauce is perfection.”</p>
+          <span class="reviewer">— Carlos M.</span>
+        </div>
+        <div class="review-card" data-aos="slide-up" data-aos-delay="100">
+          <i class="fas fa-quote-right"></i>
+          <p>“Hummus is incredibly creamy, and the kebabs are grilled to perfection. Cozy atmosphere.”</p>
+          <span class="reviewer">— Lena K.</span>
+        </div>
+        <div class="review-card" data-aos="slide-up" data-aos-delay="200">
+          <i class="fas fa-quote-right"></i>
+          <p>“The vegetarian plate is huge and full of flavor. My go-to spot downtown.”</p>
+          <span class="reviewer">— Samira H.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info" data-aos="fade-right">
+        <h2>Visit us</h2>
+        <p><i class="fas fa-map-marker-alt"></i> 808 Travis St #65, Houston, TX 77002</p>
+        <p><i class="fas fa-phone-alt"></i> +1 713-443-5360</p>
+        <p><i class="far fa-clock"></i> Opens 10:30 AM daily</p>
+        <div class="btn-group">
+          <a href="https://maps.google.com/?q=808+Travis+St+%2365+Houston+TX+77002" target="_blank" class="btn btn-gold">Get Directions</a>
+          <a href="tel:+17134435360" class="btn btn-outline" style="background:transparent; color:white; border-color:white;">Call Now</a>
+        </div>
+      </div>
+      <div class="map" data-aos="zoom-in">
+        <iframe src="https://maps.google.com/maps?q=808%20Travis%20St%20%2365%20Houston%20TX%2077002&output=embed" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Mediterranean Grill House — Fresh, fast & authentic</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      document.body.classList.add('loaded');
+    });
+
+    AOS.init({
+      duration: 800,
+      once: true,
+      easing: 'ease-out',
+      offset: 40,
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('solid');
+      } else {
+        navbar.classList.remove('solid');
+      }
+    });
+  </script>
+</body>
+</html>
